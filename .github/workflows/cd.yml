@@ -87,7 +87,7 @@ jobs:
           echo "站点缩略图 ${n} 张 · 整站 $(du -sh _site | cut -f1)"
           test "$n" -gt 0 || { echo "× 没有缩略图，线上会是一屏「无缩略图」"; exit 1; }
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.probe.outputs.ready == 'true'
         with:
           path: _site
